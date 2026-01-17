@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Сад растений нашей школы</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, #e8f5e9, #f1f8f6);
+      color: #1b3a2b;
+    }
+    header {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 42px; margin-bottom: 15px; }
+    header p { font-size: 18px; max-width: 800px; margin: auto; }
+    nav {
+      position: sticky;
+      top: 0;
+      background: #1b5e20;
+      padding: 10px 20px;
+      display: flex;
+      gap: 20px;
+      z-index: 10;
+    }
+    nav a {
+      color: #e8f5e9;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+    .search { margin-bottom: 30px; }
+    .search input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .plant {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 35px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: slideUp 0.8s ease forwards;
+    }
+    .plant h2 { margin-top: 0; color: #2e7d32; }
+    .latin { font-style: italic; color: #4f6f5a; margin-bottom: 10px; }
+    .label { font-weight: 600; color: #1b5e20; }
+    footer {
+      background: #1b5e20;
+      color: #e8f5e9;
+      text-align: center;
+      padding: 25px 10px;
+      font-size: 14px;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="home">
+  <h1>Сад растений нашей школы</h1>
+  <p>Учебный проект по биологии: описание растений, произрастающих на территории школы</p>
+</header>
+
+<nav>
+  <a href="#home">Главная</a>
+  <a href="#plants">Растения</a>
+  <a href="#about">О проекте</a>
+</nav>
+
+<main id="plants">
+
+  <div class="search">
+    <input type="text" placeholder="Поиск по названию растения…" onkeyup="searchPlants(this.value)">
+  </div>
+
+  <div class="plant">
+    <h2>Дёрен белый «Айвори Хэло»</h2>
+    <div class="latin">Cornus alba ‘Ivory Halo’</div>
+    <p><span class="label">История селекции:</span> декоративный сорт, полученный на основе природного вида Cornus alba.</p>
+    <p><span class="label">Общее сведение:</span> листопадный кустарник до 2 м с пёстрой листвой и красными побегами.</p>
+    <p><span class="label">Место:</span> солнце, полутень.</p>
+    <p><span class="label">Почвы:</span> влажные, дренированные.</p>
+    <p><span class="label">Морозостойкость:</span> до −35 °C.</p>
+    <p><span class="label">Выращивание:</span> неприхотлив.</p>
+    <p><span class="label">Уход:</span> минимальный.</p>
+    <p><span class="label">Полив:</span> регулярный в первый год.</p>
+    <p><span class="label">Подкормки:</span> весной.</p>
+    <p><span class="label">Обрезка:</span> омолаживающая.</p>
+    <p><span class="label">Интересные факты:</span> декоративен даже зимой.</p>
+    <p><span class="label">Источник:</span> <a href="https://ru.wikipedia.org/wiki/Дёрен_белый" target="_blank">Wikipedia</a></p>
+  </div>
+
+</main>
+
+<section id="about" style="max-width:1200px;margin:0 auto 40px;padding:0 20px;">
+  <div class="plant">
+    <h2>О проекте</h2>
+    <p>Данный сайт создан в рамках школьного проекта по биологии и посвящён растениям, произрастающим на территории школы. Цель проекта — изучение биоразнообразия и формирование экологической культуры.</p>
+    <p><strong>Автор:</strong> ученик(ца) школы</p>
+    <p><strong>Год:</strong> 2026</p>
+  </div>
+</section>
+
+<footer>
+  Учебный проект • Сад растений нашей школы • 2026
+</footer>
+
+<script>
+  function searchPlants(value) {
+    value = value.toLowerCase();
+    document.querySelectorAll('.plant').forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(value) ? 'block' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
